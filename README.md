@@ -20,6 +20,25 @@
 #### 5.The process repeats recursively across communities.
 #### 6.The loop ends automatically once two consecutive iterations produce the same partition, indicating convergence.
 #### At each iteration, node-level metrics are recorded: Degree centrality, Betweenness centrality, Closeness centrality, Clustering coefficient and evolving structure is visualized. This makes it easy to study how community formation influences node importance over time.
-## Installation
-#### Installing the required packages:
-pip install networkx numpy pandas matplotlib
+---
+## Installation 
+#### Installing the required packages:  
+#### ```pip install networkx numpy pandas matplotlib```
+---
+## Findings
+#### The algorithm converged to three stable communities.
+
+#### Community 1 Nodes: 0, 1, 2, 3, 7, 11, 12, 13, 17, 19, 21 This group contains several core members around node 0, reflecting a tightly interconnected cluster with consistently high centrality values.
+
+#### Community 2 Nodes: 4, 5, 6, 10, 16 A small, cohesive subgroup with high local clustering, which explains why modularity treats it as an independent community.
+
+#### Community 3 Nodes: 8, 9, 14, 15, 18, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 This is the largest and most diffuse cluster, centered around node 33’s side of the traditional split. Several bridging nodes maintain moderate betweenness before the structure stabilizes.
+
+#### Centrality rankings stabilize once these three groups form, indicating that no further modularity-increasing splits were possible.
+
+#### The presence of a third community highlights a meaningful intermediate subgroup that spectral modularity is sensitive enough to detect, even though traditional treatments often show only two factions.
+---
+## Background
+#### This project follows the modularity-maximization framework developed by:
+#### Newman, M. E. J. (2006) "Modularity and community structure in networks", PNAS 103(23):8577–8582.
+#### Zachary's Karate Club network is a classical dataset used for validating community detection methods.
